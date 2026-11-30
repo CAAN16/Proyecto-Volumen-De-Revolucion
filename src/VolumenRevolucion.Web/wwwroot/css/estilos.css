@@ -94,7 +94,9 @@ input[type=range] { width: 100%; accent-color: var(--spl); }
 .ejemplos { margin-bottom: 12px; }
 #lienzo { width: 100%; border-radius: 12px; background: #0b1222; border: 1px solid var(--panel-borde); }
 
-.tablaNodos { max-height: 300px; overflow: auto; border-radius: 10px; border: 1px solid var(--panel-borde); }
+/* La tarjeta de datos discretos se estira hasta el nivel de la columna de resultados */
+#secNodos { flex: 1 1 auto; display: flex; flex-direction: column; }
+.tablaNodos { flex: 1 1 0; min-height: 300px; overflow: auto; border-radius: 10px; border: 1px solid var(--panel-borde); }
 .tablaNodos table { width: 100%; border-collapse: collapse; font-size: .82rem; }
 .tablaNodos th { position: sticky; top: 0; background: #111a30; color: var(--tenue); font-weight: 600; padding: 6px; }
 .tablaNodos td { padding: 2px 4px; text-align: center; }
@@ -140,6 +142,9 @@ input[type=range] { width: 100%; accent-color: var(--spl); }
 .grafica { padding: 8px; }
 .plot { width: 100%; height: 430px; }
 .plot.alto { height: 480px; }
+.plot.extra-alto { height: 640px; }
+#zonaControles > .tarjeta { margin: 0; }
+footer { line-height: 1.7; }
 
 /* ===== Tablas de resultados ===== */
 table.datos { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
@@ -154,3 +159,5 @@ table.datos td.n { text-align: right; }
 .explica p { font-size: .88rem; line-height: 1.5; color: #cbd5e1; }
 
 footer { text-align: center; color: var(--tenue); font-size: .78rem; padding: 18px; }
+
+@media (max-width: 1000px) { .tablaNodos { flex: none; max-height: 300px; } }

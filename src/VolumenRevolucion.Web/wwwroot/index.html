@@ -58,7 +58,7 @@
       </section>
 
       <section class="tarjeta" id="secNodos">
-        <h2><span class="num">1</span><span>Datos discretos (z<sub>i</sub>, r<sub>i</sub>)</span></h2>
+        <h2><span class="num" id="numDatos">1</span><span>Datos discretos (z<sub>i</sub>, r<sub>i</sub>)</span></h2>
         <p class="nota" id="fuenteDatos"></p>
         <div class="tablaNodos">
           <table>
@@ -72,7 +72,7 @@
         </div>
       </section>
 
-      <section class="tarjeta">
+      <section class="tarjeta" id="secParametros">
         <h2><span class="num">2</span>Parámetros numéricos</h2>
         <div class="campo">
           <label for="subint">Subintervalos n (integración): <b id="subintVal">12</b></label>
@@ -100,7 +100,7 @@
         </div>
       </section>
 
-      <section class="tarjeta">
+      <section class="tarjeta" id="secReferencia">
         <h2><span class="num">3</span>Referencia y material</h2>
         <div class="campo">
           <label for="volRef">Volumen real de referencia (cm³)</label>
@@ -157,8 +157,8 @@
 
       <section class="vista" id="p-vol">
         <div class="dos">
-          <div class="tarjeta grafica"><div id="g3d" class="plot alto"></div></div>
-          <div class="tarjeta grafica"><div id="gBarras" class="plot alto"></div></div>
+          <div class="tarjeta grafica"><div id="g3d" class="plot extra-alto"></div></div>
+          <div class="tarjeta grafica"><div id="gBarras" class="plot extra-alto"></div></div>
         </div>
         <div class="tarjeta">
           <h3>Volumen de revolución V = π ∫ r(z)² dz</h3>
@@ -180,10 +180,12 @@
           <table class="datos" id="tResumen"></table>
         </div>
       </section>
+      <!-- En el modo imagen, los controles numéricos se mueven aquí para aprovechar el espacio -->
+      <div class="dos" id="zonaControles" hidden></div>
     </main>
   </div>
 
-  <footer>Proyecto Integrador · Métodos Numéricos · Algoritmos programados desde cero en C# (.NET 8)</footer>
+  <footer>Proyecto Integrador · Métodos Numéricos<br/>© 2026 Carlos Alexis Abrego Nuñez. Todos los derechos reservados.</footer>
   <script src="js/app.js"></script>
 </body>
 </html>

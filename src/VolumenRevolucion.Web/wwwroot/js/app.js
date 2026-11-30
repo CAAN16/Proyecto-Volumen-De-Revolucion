@@ -88,6 +88,7 @@ function cambiarFuente(f, restaurar = false) {
   estado.fuente = f;
   document.querySelectorAll(".fuente").forEach((b) => b.classList.toggle("activo", b.dataset.fuente === f));
   $("secImagen").hidden = f !== "imagen";
+  acomodarControles(f === "imagen");
   if (f === "pino") {
     cargarConjunto("pino-usbc");
     if (!restaurar) $("volRef").value = "";
@@ -397,6 +398,23 @@ function pintarErrores(res, u, reglaSel) {
   $("tResumen").innerHTML = `<tr><th>Concepto</th><th>Valor</th><th>Error relativo / comentario</th></tr>` +
     filas.map((f) => `<tr><td>${f[0]}</td><td class="n">${f[1]}</td><td>${f[2]}</td></tr>`).join("");
 }
+
+// ---------- Distribución de tarjetas ----------
+// En el modo imagen la columna izquierda es muy larga: los parámetros numéricos y la
+// referencia se mueven debajo de los resultados para ocupar el espacio libre.
+function acomodarControles(modoImagen) {
+  const zona = $("zonaControles"), panel = document.querySelector(".panel");
+  const tarjetas = [$("secParametros"), $("secReferencia")];
+  if (modoImagen) tarjetas.forEach((t) => zona.appendChild(t));
+  else tarjetas.forEach((t) => panel.appendChild(t));
+  zona.hidden = !modoImagen;
+  $("numDatos").textContent = modoImagen ? "2" : "1";
+  if (modoImagen) { $("secParametros").querySelector(".num").textContent = "3"; $("secReferencia").querySelector(".num").textContent = "4"; }
+  else { $("secParametros").querySelector(".num").textContent = "2"; $("secReferencia").querySelector(".num").textContent = "3"; }
+}
+
+// Ajusta la altura de la tabla de nodos para que la columna izquierda termine
+// al mismo nivel que las tarjetas de resultados.
 
 // ---------- Pestañas ----------
 document.querySelectorAll(".pestana").forEach((b) => b.addEventListener("click", () => {
